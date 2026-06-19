@@ -3,6 +3,7 @@ from .get_symbol_info import get_symbol_info
 from .get_symbol_price import get_symbol_price
 from .get_candles_latest import get_candles_latest
 from .get_candles_by_date import get_candles_by_date
+from .analyze_indicators import analyze_indicators
 
 __all__ = [
     "get_symbols",
@@ -10,4 +11,5 @@ __all__ = [
     "get_symbol_price",
     "get_candles_latest",
     "get_candles_by_date",
+    "analyze_indicators",
 ]

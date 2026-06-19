@@ -8,7 +8,7 @@ from mcp.server.fastmcp import FastMCP, Context
 from contextlib import asynccontextmanager
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
-from typing import Optional, Union
+from typing import Optional, Union, List
 
 from metatrader_mcp.utils import init, get_client
 
@@ -78,6 +78,12 @@ def get_candles_latest(ctx: Context, symbol_name: str, timeframe: str, count: in
 	client = get_client(ctx)
 	df = client.market.get_candles_latest(symbol_name=symbol_name, timeframe=timeframe, count=count)
 	return df.to_csv() if hasattr(df, 'to_csv') else str(df)
+
+@mcp.tool()
+def analyze_indicators(ctx: Context, symbol_name: str, timeframe: str, count: int = 200, indicators: Optional[List[str]] = None) -> dict:
+	"""Calculate technical indicators from recent candles. Supported indicators: sma, ema, rsi, atr, macd, bollinger."""
+	client = get_client(ctx)
+	return client.market.analyze_indicators(symbol_name=symbol_name, timeframe=timeframe, count=count, indicators=indicators)
 
 @mcp.tool()
 def get_symbol_price(ctx: Context, symbol_name: str) -> dict:
