@@ -44,10 +44,27 @@ def init(
 	"""
 
 	if login and password and server:
+		trade_safety = {
+			"dry_run": os.getenv("MT5_DRY_RUN", "").strip().lower() in {"1", "true", "yes", "on"},
+		}
+
+		for key, env_name in {
+			"max_volume": "MT5_MAX_VOLUME",
+			"min_sl_tp_distance_points": "MT5_MIN_SL_TP_DISTANCE_POINTS",
+		}.items():
+			value = os.getenv(env_name)
+			if value not in (None, ""):
+				trade_safety[key] = float(value)
+
+		require_sl_tp = os.getenv("MT5_REQUIRE_SL_TP")
+		if require_sl_tp is not None:
+			trade_safety["require_sl_tp"] = require_sl_tp.strip().lower() in {"1", "true", "yes", "on"}
+
 		config = {
 			"login": int(login),
 			"password": password,
 			"server": server,
+			"trade_safety": trade_safety,
 		}
 
 		# Add path to config if provided
