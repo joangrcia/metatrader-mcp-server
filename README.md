@@ -6,7 +6,7 @@
 
 <div align="center">
 
-[![PyPI version](https://img.shields.io/pypi/v/metatrader-mcp-server.svg?style=flat&color=blue)](https://pypi.org/project/metatrader-mcp-server/)
+[![PyPI version](https://img.shields.io/pypi/v/mt5-mcp-server.svg?style=flat&color=blue)](https://pypi.org/project/mt5-mcp-server/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -112,7 +112,7 @@ Before you begin, make sure you have:
 Open your terminal or command prompt and run:
 
 ```bash
-pip install metatrader-mcp-server
+pip install mt5-mcp-server
 ```
 
 ### Step 2: Enable Algorithmic Trading
@@ -722,7 +722,7 @@ Contributions are welcome! Here's how you can help:
 - Verify your login credentials are correct
 
 **"Module not found"**
-- Make sure you've installed the package: `pip install metatrader-mcp-server`
+- Make sure you've installed the package: `pip install mt5-mcp-server`
 - Check your Python version is 3.10 or higher
 
 **"Order execution failed"**
