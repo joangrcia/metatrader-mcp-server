@@ -86,6 +86,18 @@ def analyze_indicators(ctx: Context, symbol_name: str, timeframe: str, count: in
 	return client.market.analyze_indicators(symbol_name=symbol_name, timeframe=timeframe, count=count, indicators=indicators)
 
 @mcp.tool()
+def analyze_multi_timeframe(ctx: Context, symbol_name: str, timeframes: Optional[List[str]] = None, count: int = 200, indicators: Optional[List[str]] = None) -> dict:
+	"""Calculate technical indicators across multiple timeframes. Defaults to M15, H1, H4, and D1."""
+	client = get_client(ctx)
+	return client.market.analyze_multi_timeframe(symbol_name=symbol_name, timeframes=timeframes, count=count, indicators=indicators)
+
+@mcp.tool()
+def analyze_candlestick_patterns(ctx: Context, symbol_name: str, timeframe: str, count: int = 100) -> dict:
+	"""Detect common candlestick patterns from recent candles."""
+	client = get_client(ctx)
+	return client.market.analyze_candlestick_patterns(symbol_name=symbol_name, timeframe=timeframe, count=count)
+
+@mcp.tool()
 def get_symbol_price(ctx: Context, symbol_name: str) -> dict:
 	"""Get the latest price info for a symbol as a dictionary."""
 	client = get_client(ctx)

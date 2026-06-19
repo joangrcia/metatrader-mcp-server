@@ -12,7 +12,16 @@ The MT5Market class serves as the main entry point for all market-related operat
 
 from typing import Dict, Any, List, Optional
 import pandas as pd
-from .market import get_symbols, get_symbol_info, get_symbol_price, get_candles_latest, get_candles_by_date, analyze_indicators
+from .market import (
+    get_symbols,
+    get_symbol_info,
+    get_symbol_price,
+    get_candles_latest,
+    get_candles_by_date,
+    analyze_indicators,
+    analyze_multi_timeframe,
+    analyze_candlestick_patterns,
+)
 
 
 class MT5Market:
@@ -65,3 +74,20 @@ class MT5Market:
         indicators: Optional[List[str]] = None,
     ) -> Dict[str, Any]:
         return analyze_indicators(self._connection, symbol_name, timeframe, count, indicators)
+
+    def analyze_multi_timeframe(
+        self,
+        symbol_name: str,
+        timeframes: Optional[List[str]] = None,
+        count: int = 200,
+        indicators: Optional[List[str]] = None,
+    ) -> Dict[str, Any]:
+        return analyze_multi_timeframe(self._connection, symbol_name, timeframes, count, indicators)
+
+    def analyze_candlestick_patterns(
+        self,
+        symbol_name: str,
+        timeframe: str,
+        count: int = 100,
+    ) -> Dict[str, Any]:
+        return analyze_candlestick_patterns(self._connection, symbol_name, timeframe, count)
