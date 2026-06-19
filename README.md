@@ -14,6 +14,8 @@
 
 ![MetaTrader MCP Server](docs/media/hero.webp)
 
+> **Fork notice:** This is a fork of [ariadng/metatrader-mcp-server](https://github.com/ariadng/metatrader-mcp-server) with additional technical analysis features.
+
 </div>
 
 <br />
@@ -641,7 +643,7 @@ config = {
 
 ```bash
 # Clone the repository
-git clone https://github.com/ariadng/metatrader-mcp-server.git
+git clone https://github.com/joangrcia/metatrader-mcp-server.git
 cd metatrader-mcp-server
 
 # Install in development mode
@@ -680,7 +682,7 @@ metatrader-mcp-server/
 
 Contributions are welcome! Here's how you can help:
 
-1. **Report Bugs** - [Open an issue](https://github.com/ariadng/metatrader-mcp-server/issues)
+1. **Report Bugs** - [Open an issue](https://github.com/joangrcia/metatrader-mcp-server/issues)
 2. **Suggest Features** - Share your ideas in issues
 3. **Submit Pull Requests** - Fix bugs or add features
 4. **Improve Documentation** - Help make docs clearer
@@ -710,9 +712,7 @@ Contributions are welcome! Here's how you can help:
 
 ## 🆘 Getting Help
 
-- **Issues**: [GitHub Issues](https://github.com/ariadng/metatrader-mcp-server/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/ariadng/metatrader-mcp-server/discussions)
-- **LinkedIn**: [Connect with me](https://linkedin.com/in/ariadhanang)
+- **Issues**: [GitHub Issues](https://github.com/joangrcia/metatrader-mcp-server/issues)
 
 ### Common Issues
 
@@ -757,10 +757,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 <div align="center">
 
-**Made with ❤️ by [Aria Dhanang](https://github.com/ariadng)**
+**Forked with ❤️ from [Aria Dhanang](https://github.com/ariadng) — maintained by [Juan Garcia](https://github.com/joangrcia)**
 
 ⭐ Star this repo if you find it useful!
 
-[PyPI](https://pypi.org/project/metatrader-mcp-server/) • [GitHub](https://github.com/ariadng/metatrader-mcp-server) • [Issues](https://github.com/ariadng/metatrader-mcp-server/issues)
+[GitHub](https://github.com/joangrcia/metatrader-mcp-server) • [Issues](https://github.com/joangrcia/metatrader-mcp-server/issues)
 
 </div>
