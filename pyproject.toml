@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "metatrader-mcp-server"
 version = "0.6.0"
 authors = [
-  { name = "Juan Garcia", email = "joangrcia@users.noreply.github.com" },
+  { name = "Juan Garcia", email = "j.riswan321@gmail.com" },
 ]
 description = "Model Context Protocol (MCP) server built with Python to enable AI LLMs to trade using MetaTrader platform."
 readme = "README.md"
