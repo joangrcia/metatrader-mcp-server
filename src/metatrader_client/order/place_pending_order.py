@@ -66,6 +66,13 @@ def place_pending_order(
 	if response["success"] is False:
 		return { "error": True, "message": response["message"], "data": None }
 
+	if response.get("dry_run"):
+		return {
+			"error": False,
+			"message": response["message"],
+			"data": response["data"],
+		}
+
 	return {
 		"error": False,
 		"message": f"Place pending order {order_type} {symbol} {volume} LOT at {price} success (Order ID: {response['data'].order})",

@@ -8,6 +8,7 @@ modification of positions and orders, and position closing.
 
 import MetaTrader5 as mt5
 import pandas as pd
+import os
 from typing import Optional, Union, Dict
 from datetime import datetime
 
@@ -84,6 +85,78 @@ def send_order(
 		- CLOSE_BY: position, position_by
 	"""
 	_market = MT5Market(connection)
+	config = getattr(connection, "config", {}) or {}
+	safety_config = config.get("trade_safety", {}) or {}
+
+	def _env_bool(name, default=False):
+		value = os.getenv(name)
+		if value is None:
+			return default
+		return value.strip().lower() in {"1", "true", "yes", "on"}
+
+	def _env_float(name, default=None):
+		value = os.getenv(name)
+		if value in (None, ""):
+			return default
+		try:
+			return float(value)
+		except ValueError:
+			return default
+
+	def _safety_value(key, env_name, default=None):
+		if key in safety_config:
+			return safety_config[key]
+		return _env_float(env_name, default)
+
+	def _safety_bool(key, env_name, default=False):
+		if key in safety_config:
+			return bool(safety_config[key])
+		return _env_bool(env_name, default)
+
+	def _guard_trade_request(*, request_price):
+		if action not in [TradeRequestActions.DEAL, TradeRequestActions.PENDING]:
+			return None
+
+		max_volume = _safety_value("max_volume", "MT5_MAX_VOLUME")
+		if max_volume is not None and volume is not None and volume > float(max_volume):
+			return {
+				"success": False,
+				"message": f"Trade safety guard blocked order: volume {volume} exceeds max_volume {max_volume}",
+				"data": None,
+			}
+
+		require_sl_tp = _safety_bool("require_sl_tp", "MT5_REQUIRE_SL_TP")
+		if require_sl_tp and (not stop_loss or not take_profit):
+			return {
+				"success": False,
+				"message": "Trade safety guard blocked order: stop_loss and take_profit are required",
+				"data": None,
+			}
+
+		min_distance_points = _safety_value("min_sl_tp_distance_points", "MT5_MIN_SL_TP_DISTANCE_POINTS")
+		if min_distance_points is not None and symbol is not None:
+			point = getattr(symbol_info, "point", None) or 0
+			if point > 0:
+				min_distance = float(min_distance_points) * point
+				for label, target in [("stop_loss", stop_loss), ("take_profit", take_profit)]:
+					if target and abs(float(request_price) - float(target)) < min_distance:
+						return {
+							"success": False,
+							"message": f"Trade safety guard blocked order: {label} is closer than {min_distance_points} points",
+							"data": None,
+						}
+
+		return None
+
+	def _dry_run_response(request):
+		if _safety_bool("dry_run", "MT5_DRY_RUN"):
+			return {
+				"success": True,
+				"dry_run": True,
+				"message": "Trade safety guard dry-run: order was not sent",
+				"data": request,
+			}
+		return None
 
 	# Validate action
 	action = TradeRequestActions.validate(action)
@@ -126,6 +199,13 @@ def send_order(
 	if not isinstance(price, float):
 		return { "success": False, "message": "Invalid price" }
 
+	if action == TradeRequestActions.DEAL and price == 0:
+		tick = mt5.symbol_info_tick(symbol)
+		if tick is None:
+			return { "success": False, "message": f"Failed to get tick for {symbol}", "data": None }
+		price = tick.ask if order_type == OrderType.BUY else tick.bid
+		price = round(price, symbol_info.digits)
+
 	# Validate TP and SL
 	if stop_loss != 0:
 		stop_loss = float(stop_loss)
@@ -165,16 +245,6 @@ def send_order(
 			if order_type not in [OrderType.BUY, OrderType.SELL]:
 				return { "success": False, "message": "Invalid order type, must be BUY or SELL", "data": None }
 
-			# Ensure the price is not zero
-			if price == 0:
-				tick = mt5.symbol_info_tick(symbol)
-				if tick is None:
-					return { "success": False, "message": "Failed to get tick for {symbol}", "data": None }
-				price = tick.ask if order_type == OrderType.BUY else tick.bid
-				# Round to broker's precision
-				digits = symbol_info.digits
-				price = round(price, digits)
-
 			request = {
 				"symbol": symbol,
 				"volume": volume,
@@ -193,6 +263,14 @@ def send_order(
 				del request["position"]
 			else:
 				pass
+
+			blocked = _guard_trade_request(request_price=price)
+			if blocked is not None:
+				return blocked
+
+			dry_run = _dry_run_response(request)
+			if dry_run is not None:
+				return dry_run
 			
 			response = mt5.order_send(request)
 
@@ -241,6 +319,14 @@ def send_order(
 				"expiration": expiration if expiration else 0,
 				"type_filling": selected_filling,
 			}
+
+			blocked = _guard_trade_request(request_price=price)
+			if blocked is not None:
+				return blocked
+
+			dry_run = _dry_run_response(request)
+			if dry_run is not None:
+				return dry_run
 
 			response = mt5.order_send(request)
 
