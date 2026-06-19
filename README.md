@@ -504,7 +504,10 @@ client.disconnect()
 - `get_symbol_price` - Get current bid/ask price for a symbol
 - `get_candles_latest` - Get recent price candles (OHLCV data)
 - `get_candles_by_date` - Get historical candles for a date range
-- `get_symbol_info` - Get detailed symbol information
+  - `get_symbol_info` - Get detailed symbol information
+- `analyze_indicators` - Technical indicators (SMA, EMA, RSI, ATR, MACD, Bollinger)
+- `analyze_multi_timeframe` - Indicator analysis across M15/H1/H4/D1 in one call
+- `analyze_candlestick_patterns` - Detect doji, hammer, engulfing, shooting star patterns
 
 ### Order Execution
 - `place_market_order` - Execute instant BUY/SELL orders
@@ -625,6 +628,9 @@ config = {
 | SSE Transport Support | ✅ Complete |
 | Google ADK Integration | 🚧 In Progress |
 | WebSocket Quote Server | ✅ Complete |
+| Technical Indicators (SMA, EMA, RSI, ATR, MACD, Bollinger) | ✅ Complete |
+| Multi-Timeframe Analysis | ✅ Complete |
+| Candlestick Pattern Recognition | ✅ Complete |
 | Docker Container | 📋 Planned |
 
 ---
@@ -742,7 +748,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📊 Project Stats
 
-- **Version**: 0.5.1
+- **Version**: 0.6.0
 - **Python**: 3.10+
 - **License**: MIT
 - **Status**: Active Development
